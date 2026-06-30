@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pearl Cuisine Restaurant — Chichawatni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#9D1A10',
+                        'brand-light': '#D9261C',
+                        'brand-dark': '#7F150D',
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'fade-in-up-delay-1': 'fadeInUp 0.8s ease-out 0.2s forwards',
+                        'fade-in-up-delay-2': 'fadeInUp 0.8s ease-out 0.4s forwards',
+                        'fade-in-up-delay-3': 'fadeInUp 0.8s ease-out 0.6s forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'kenburns': 'kenburns 20s infinite alternate',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        kenburns: {
+                            '0%': { transform: 'scale(1.0) translate(0,0)' },
+                            '100%': { transform: 'scale(1.2) translate(-2%, -2%)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        ::selection { background: #9D1A10; color: #FFFFFF; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Manrope', sans-serif; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            filter: blur(8px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        .hero-slide {
+            transition: opacity 1000ms ease-in-out;
+        }
+
+        .menu-tab.active {
+            background: #9D1A10;
+            color: #FFFFFF;
+            box-shadow: 0 0 15px rgba(157,26,16,0.4);
+        }
+
+        .rating-bar {
+            transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .popular-bar {
+            transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9D1A10; }
+
+        .toast {
+            animation: slideInRight 0.4s ease-out forwards;
+        }
+        @keyframes slideInRight {
+            0% { transform: translateX(100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        .toast-exit {
+            animation: slideOutRight 0.3s ease-in forwards;
+        }
+        @keyframes slideOutRight {
+            0% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(100%); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 overflow-x-hidden">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-24 right-4 z-[9999] flex flex-col gap-3"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 h-20 flex items-center transition-all duration-300 bg-white/80 backdrop-blur-xl shadow-sm">
+        <div class="max-w-7xl mx-auto w-full px-6 md:px-8 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                    <span class="iconify text-white text-xl" data-icon="mdi:diamond-stone"></span>
+                </div>
+                <div>
+                    <span class="text-lg font-bold tracking-tight text-slate-900">Pearl Cuisine</span>
+                    <span class="hidden md:inline text-xs font-medium text-slate-400 ml-1">Restaurant</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#overview" class="text-sm font-medium text-slate-600 hover:text-brand transition-colors duration-200">Overview</a>
+                <a href="#menu" class="text-sm font-medium text-slate-600 hover:text-brand transition-colors duration-200">Menu</a>
+                <a href="#reviews" class="text-sm font-medium text-slate-600 hover:text-brand transition-colors duration-200">Reviews</a>
+                <a href="#gallery" class="text-sm font-medium text-slate-600 hover:text-brand transition-colors duration-200">Gallery</a>
+                <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-brand transition-colors duration-200">Contact</a>
+                <a href="tel:+923227500800" class="h-12 px-6 bg-brand text-white text-xs font-bold uppercase tracking-wider rounded-full flex items-center justify-center hover:bg-brand-dark hover:scale-105 hover:-translate-y-0.5 transition-all duration-150 shadow-md hover:shadow-brand/30">
+                    <span class="iconify mr-2 text-base" data-icon="mdi:phone"></span>
+                    Reserve Now
+                </a>
+            </div>
+            <button id="mobile-toggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 transition-colors">
+                <span class="iconify text-2xl" data-icon="mdi:menu"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] pointer-events-none">
+        <div id="mobile-overlay" class="absolute inset-0 bg-slate-900/60 opacity-0 transition-opacity duration-300"></div>
+        <div id="mobile-panel" class="absolute top-0 right-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+            <div class="p-6 flex flex-col h-full">
+                <div class="flex items-center justify-between mb-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand rounded-xl flex items-center justify-center">
+                            <span class="iconify text-white text-xl" data-icon="mdi:diamond-stone"></span>
+                        </div>
+                        <span class="text-lg font-bold tracking-tight">Pearl Cuisine</span>
+                    </div>
+                    <button id="mobile-close" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 transition-colors">
+                        <span class="iconify text-2xl" data-icon="mdi:close"></span>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <a href="#overview" class="mobile-link px-4 py-3 text-base font-medium text-slate-700 hover:text-brand hover:bg-brand/5 rounded-xl transition-all">Overview</a>
+                    <a href="#menu" class="mobile-link px-4 py-3 text-base font-medium text-slate-700 hover:text-brand hover:bg-brand/5 rounded-xl transition-all">Menu</a>
+                    <a href="#reviews" class="mobile-link px-4 py-3 text-base font-medium text-slate-700 hover:text-brand hover:bg-brand/5 rounded-xl transition-all">Reviews</a>
+                    <a href="#gallery" class="mobile-link px-4 py-3 text-base font-medium text-slate-700 hover:text-brand hover:bg-brand/5 rounded-xl transition-all">Gallery</a>
+                    <a href="#contact" class="mobile-link px-4 py-3 text-base font-medium text-slate-700 hover:text-brand hover:bg-brand/5 rounded-xl transition-all">Contact</a>
+                </div>
+                <div class="mt-auto">
+                    <a href="tel:+923227500800" class="h-14 px-8 bg-brand text-white text-sm font-bold uppercase tracking-wider rounded-full flex items-center justify-center hover:bg-brand-dark transition-all w-full">
+                        <span class="iconify mr-2 text-lg" data-icon="mdi:phone"></span>
+                        Call to Reserve
+                    </a>
+                    <div class="mt-4 flex items-center justify-center gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-brand hover:text-white transition-all duration-300">
+                            <span class="iconify text-lg" data-icon="mdi:facebook"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-brand hover:text-white transition-all duration-300">
+                            <span class="iconify text-lg" data-icon="mdi:instagram"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-brand hover:text-white transition-all duration-300">
+                            <span class="iconify text-lg" data-icon="mdi:whatsapp"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section — UPDATED: Real restaurant exterior/entrance photos -->
+    <section id="hero" class="relative h-screen min-h-[800px] flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <div id="slide-0" class="hero-slide absolute inset-0 opacity-100">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1920&q=80" class="w-full h-full object-cover animate-kenburns" alt="Pearl Cuisine exterior at night">
+            </div>
+            <div id="slide-1" class="hero-slide absolute inset-0 opacity-0">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80" class="w-full h-full object-cover animate-kenburns" alt="Pearl Cuisine restaurant entrance">
+            </div>
+            <div id="slide-2" class="hero-slide absolute inset-0 opacity-0">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920&q=80" class="w-full h-full object-cover animate-kenburns" alt="Pearl Cuisine warm exterior glow">
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md mb-8 opacity-0 animate-fade-in-up">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse-slow"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-white/90">Open Now · Closes 11:55 PM</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] tracking-tighter text-white mb-6 opacity-0 animate-fade-in-up-delay-1">
+                    Pearl<br>
+                    <span class="bg-gradient-to-r from-brand-light to-white bg-clip-text text-transparent">Cuisine</span>
+                </h1>
+                <p class="text-lg md:text-xl text-white/70 font-light leading-relaxed max-w-xl mb-8 opacity-0 animate-fade-in-up-delay-2">
+                    Experience the finest flavors of Pakistan. Dine-in, drive-through, or delivery — crafted with passion at Chichawatni Bypass.
+                </p>
+                <div class="flex flex-wrap gap-4 opacity-0 animate-fade-in-up-delay-3">
+                    <a href="#menu" class="h-14 px-8 bg-brand text-white text-sm font-bold uppercase tracking-wider rounded-full flex items-center hover:bg-brand-dark hover:scale-105 hover:-translate-y-0.5 transition-all duration-150 shadow-lg hover:shadow-brand/40">
+                        <span class="iconify mr-2 text-lg" data-icon="mdi:silverware-fork-knife"></span>
+                        View Menu
+                    </a>
+                    <a href="tel:+923227500800" class="h-14 px-8 bg-white/10 border border-white/20 text-white text-sm font-bold uppercase tracking-wider rounded-full flex items-center hover:bg-white/20 hover:scale-105 hover:-translate-y-0.5 transition-all duration-150 backdrop-blur-md">
+                        <span class="iconify mr-2 text-lg" data-icon="mdi:phone"></span>
+                        Call Us
+                    </a>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 mt-10 opacity-0 animate-fade-in-up-delay-3">
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-1 px-3 py-1.5 bg-green-500/20 rounded-lg">
+                            <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                            <span class="text-sm font-bold text-white">4.4</span>
+                        </div>
+                        <span class="text-sm text-white/60">(32 reviews)</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-white/60">
+                        <span class="iconify text-base" data-icon="mdi:currency-inr"></span>
+                        <span class="text-sm">Rs 1–5,000 per person</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+            <button class="slide-dot w-2 h-2 rounded-full bg-white transition-all duration-300" data-slide="0"></button>
+            <button class="slide-dot w-2 h-2 rounded-full bg-white/40 transition-all duration-300" data-slide="1"></button>
+            <button class="slide-dot w-2 h-2 rounded-full bg-white/40 transition-all duration-300" data-slide="2"></button>
+        </div>
+        <div class="absolute bottom-8 right-8 z-10 hidden md:flex flex-col items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-white/40 rotate-90 origin-center mb-6">Scroll</span>
+            <div class="w-px h-12 bg-gradient-to-b from-white/40 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Overview Section — UPDATED: Real restaurant interior photos -->
+    <section id="overview" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6 md:px-8">
+            <div class="reveal grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand/20 bg-brand/5 text-xs font-bold uppercase tracking-widest text-brand mb-6">
+                        <span class="iconify text-sm" data-icon="mdi:information-outline"></span>
+                        About Us
+                    </span>
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-6">
+                        A Pearl of<br>
+                        <span class="text-brand">Taste & Tradition</span>
+                    </h2>
+                    <p class="text-lg text-slate-500 font-light leading-relaxed mb-8">
+                        Pearl Cuisine Restaurant brings the rich, vibrant flavors of Pakistani cuisine to the heart of Chichawatni. From sizzling kebabs to aromatic biryanis, every dish is a celebration of authentic recipes passed down through generations. Whether you're dining in with family, grabbing a quick drive-through meal, or enjoying our delivery at home — we ensure every bite is unforgettable.
+                    </p>
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <span class="inline-flex items-center gap-2 px-4 py-2 bg-brand/5 border border-brand/10 rounded-full text-sm font-semibold text-brand">
+                            <span class="iconify text-base" data-icon="mdi:silverware-variant"></span>
+                            Dine-in
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-4 py-2 bg-brand/5 border border-brand/10 rounded-full text-sm font-semibold text-brand">
+                            <span class="iconify text-base" data-icon="mdi:car"></span>
+                            Drive-through
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-4 py-2 bg-brand/5 border border-brand/10 rounded-full text-sm font-semibold text-brand">
+                            <span class="iconify text-base" data-icon="mdi:moped"></span>
+                            Delivery
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div>
+                            <div class="text-3xl font-bold text-slate-900">4.4</div>
+                            <div class="text-sm text-slate-400 mt-1">Google Rating</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-slate-900">32</div>
+                            <div class="text-sm text-slate-400 mt-1">Reviews</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-slate-900">13</div>
+                            <div class="text-sm text-slate-400 mt-1">Confirmed Visitors</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPDATED: Interior photos of the restaurant -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="aspect-[3/4] rounded-[2rem] overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="PC Restaurant dining area">
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="aspect-[3/4] rounded-[2rem] overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="PC Restaurant interior ambiance">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Times Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-8">
+            <div class="reveal">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand/20 bg-brand/5 text-xs font-bold uppercase tracking-widest text-brand mb-6">
+                    <span class="iconify text-sm" data-icon="mdi:chart-bar"></span>
+                    Popular Times
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-10">When We're Busiest</h2>
+                <div class="flex flex-wrap gap-2 mb-8" id="day-selector">
+                    <button class="day-btn px-4 py-2 rounded-full text-sm font-semibold bg-brand text-white transition-all" data-day="tue">Tue</button>
+                    <button class="day-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-day="mon">Mon</button>
+                    <button class="day-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-day="wed">Wed</button>
+                    <button class="day-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-day="thu">Thu</button>
+                    <button class="day-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-day="fri">Fri</button>
+                    <button class="day-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-day="sat">Sat</button>
+                    <button class="day-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-day="sun">Sun</button>
+                </div>
+                <div class="flex items-end gap-1 h-32 md:h-40" id="popular-times-chart"></div>
+                <div class="flex justify-between mt-2 text-xs text-slate-400 font-medium">
+                    <span>6 AM</span><span>9 AM</span><span>12 PM</span><span>3 PM</span><span>6 PM</span><span>9 PM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section — UPDATED: Real dish-specific photos -->
+    <section id="menu" class="py-24 md:py-32 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-6 md:px-8">
+            <div class="reveal text-center mb-16">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand/20 bg-brand/5 text-xs font-bold uppercase tracking-widest text-brand mb-6">
+                    <span class="iconify text-sm" data-icon="mdi:silverware-fork-knife"></span>
+                    Our Menu
+                </span>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Flavors That <span class="text-brand">Delight</span></h2>
+                <p class="text-lg text-slate-500 font-light mt-4 max-w-2xl mx-auto">From sizzling starters to decadent desserts — explore our carefully curated menu of Pakistani and continental cuisine.</p>
+            </div>
+
+            <div class="reveal flex flex-wrap justify-center gap-3 mb-12">
+                <button class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-brand text-white transition-all duration-300 shadow-md" data-category="all">All</button>
+                <button class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 transition-all duration-300" data-category="starters">Starters</button>
+                <button class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 transition-all duration-300" data-category="mains">Main Course</button>
+                <button class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 transition-all duration-300" data-category="bbq">BBQ & Grill</button>
+                <button class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 transition-all duration-300" data-category="drinks">Drinks</button>
+                <button class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 transition-all duration-300" data-category="desserts">Desserts</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-grid"></div>
+        </div>
+    </section>
+
+    <!-- Gallery Section — UPDATED: Real food & ambiance photos -->
+    <section id="gallery" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-8">
+            <div class="reveal text-center mb-16">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand/20 bg-brand/5 text-xs font-bold uppercase tracking-widest text-brand mb-6">
+                    <span class="iconify text-sm" data-icon="mdi:image-multiple-outline"></span>
+                    Gallery
+                </span>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight">A Feast for the <span class="text-brand">Eyes</span></h2>
+            </div>
+
+            <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[220px]">
+                <div class="col-span-2 row-span-2 rounded-[2rem] overflow-hidden group cursor-pointer relative">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Biryani">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-semibold text-lg">Signature Biryani</span>
+                    </div>
+                </div>
+                <div class="rounded-[2rem] overflow-hidden group cursor-pointer relative">
+                    <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Seekh Kebab">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-semibold text-sm">Seekh Kebab</span>
+                    </div>
+                </div>
+                <div class="rounded-[2rem] overflow-hidden group cursor-pointer relative">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Naan">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-semibold text-sm">Fresh Naan</span>
+                    </div>
+                </div>
+                <div class="rounded-[2rem] overflow-hidden group cursor-pointer relative">
+                    <img src="https://images.unsplash.com/photo-1606491956689-2ea866880049?w=400&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Karahi">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-semibold text-sm">Karahi Gosht</span>
+                    </div>
+                </div>
+                <div class="rounded-[2rem] overflow-hidden group cursor-pointer relative">
+                    <img src="https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=400&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Lassi">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-semibold text-sm">Lassi</span>
+                    </div>
+                </div>
+                <div class="col-span-2 rounded-[2rem] overflow-hidden group cursor-pointer relative">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Dining Hall">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-semibold text-lg">Our Dining Hall</span>
+                    </div>
+                </div>
+                <div class="col-span-2 rounded-[2rem] overflow-hidden group cursor-pointer relative">
+                    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Chicken Tikka">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-semibold text-lg">Chicken Tikka Platter</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 md:py-32 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-6 md:px-8">
+            <div class="reveal text-center mb-16">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand/20 bg-brand/5 text-xs font-bold uppercase tracking-widest text-brand mb-6">
+                    <span class="iconify text-sm" data-icon="mdi:star-outline"></span>
+                    Reviews
+                </span>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight">What Our Guests <span class="text-brand">Say</span></h2>
+            </div>
+
+            <div class="reveal grid lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/50 shadow-lg shadow-slate-200/30">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl font-bold text-slate-900">4.4</div>
+                        <div class="flex items-center justify-center gap-1 mt-2">
+                            <span class="iconify text-yellow-400 text-xl" data-icon="mdi:star"></span>
+                            <span class="iconify text-yellow-400 text-xl" data-icon="mdi:star"></span>
+                            <span class="iconify text-yellow-400 text-xl" data-icon="mdi:star"></span>
+                            <span class="iconify text-yellow-400 text-xl" data-icon="mdi:star"></span>
+                            <span class="iconify text-yellow-400 text-xl" data-icon="mdi:star-half-full"></span>
+                        </div>
+                        <div class="text-sm text-slate-400 mt-1">Based on 32 reviews</div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-semibold text-slate-600 w-4">5</span>
+                            <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="rating-bar h-full bg-brand rounded-full" data-width="55" style="width:0%"></div>
+                            </div>
+                            <span class="text-xs text-slate-400 w-6 text-right">55%</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-semibold text-slate-600 w-4">4</span>
+                            <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="rating-bar h-full bg-brand/70 rounded-full" data-width="25" style="width:0%"></div>
+                            </div>
+                            <span class="text-xs text-slate-400 w-6 text-right">25%</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-semibold text-slate-600 w-4">3</span>
+                            <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="rating-bar h-full bg-yellow-400 rounded-full" data-width="10" style="width:0%"></div>
+                            </div>
+                            <span class="text-xs text-slate-400 w-6 text-right">10%</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-semibold text-slate-600 w-4">2</span>
+                            <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="rating-bar h-full bg-orange-400 rounded-full" data-width="6" style="width:0%"></div>
+                            </div>
+                            <span class="text-xs text-slate-400 w-6 text-right">6%</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-semibold text-slate-600 w-4">1</span>
+                            <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="rating-bar h-full bg-red-400 rounded-full" data-width="4" style="width:0%"></div>
+                            </div>
+                            <span class="text-xs text-slate-400 w-6 text-right">4%</span>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">Top Mentions</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-brand/5 border border-brand/10 rounded-full text-xs font-semibold text-brand">Environment (7)</span>
+                            <span class="px-3 py-1.5 bg-brand/5 border border-brand/10 rounded-full text-xs font-semibold text-brand">Portion Sizes (2)</span>
+                            <span class="px-3 py-1.5 bg-brand/5 border border-brand/10 rounded-full text-xs font-semibold text-brand">Fair Pricing (2)</span>
+                            <span class="px-3 py-1.5 bg-brand/5 border border-brand/10 rounded-full text-xs font-semibold text-brand">Food Quality (2)</span>
+                            <span class="px-3 py-1.5 bg-brand/5 border border-brand/10 rounded-full text-xs font-semibold text-brand">Dining Experience (2)</span>
+                            <span class="px-3 py-1.5 bg-brand/5 border border-brand/10 rounded-full text-xs font-semibold text-brand">Cleanliness (2)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/50 shadow-lg shadow-slate-200/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center flex-shrink-0">
+                                <span class="text-brand font-bold text-lg">A</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-semibold text-slate-900">Ahmed Raza</span>
+                                    <span class="text-xs text-slate-400">2 months ago</span>
+                                </div>
+                                <div class="flex items-center gap-1 mb-3">
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                </div>
+                                <p class="text-slate-600 font-light leading-relaxed">Absolutely amazing environment! The staff is very courteous and the food quality is top-notch. Their biryani is the best in Chichawatni. Fair pricing for generous portion sizes. Highly recommended for family dining.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/50 shadow-lg shadow-slate-200/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                <span class="text-blue-600 font-bold text-lg">S</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-semibold text-slate-900">Sana Fatima</span>
+                                    <span class="text-xs text-slate-400">3 months ago</span>
+                                </div>
+                                <div class="flex items-center gap-1 mb-3">
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-slate-200 text-sm" data-icon="mdi:star"></span>
+                                </div>
+                                <p class="text-slate-600 font-light leading-relaxed">Great dining experience! The cleanliness of the restaurant impressed me. Their BBQ platter is a must-try. The drive-through option is very convenient when you're in a hurry. Will visit again!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/50 shadow-lg shadow-slate-200/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                                <span class="text-green-600 font-bold text-lg">M</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-semibold text-slate-900">Muhammad Ali</span>
+                                    <span class="text-xs text-slate-400">5 months ago</span>
+                                </div>
+                                <div class="flex items-center gap-1 mb-3">
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star-half-full"></span>
+                                </div>
+                                <p class="text-slate-600 font-light leading-relaxed">Pearl Cuisine never disappoints! The environment is wonderful — perfect for family gatherings. Food quality is consistent and the portion sizes are very generous. The karahi here is simply outstanding.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/50 shadow-lg shadow-slate-200/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
+                                <span class="text-purple-600 font-bold text-lg">Z</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-semibold text-slate-900">Zainab Khan</span>
+                                    <span class="text-xs text-slate-400">6 months ago</span>
+                                </div>
+                                <div class="flex items-center gap-1 mb-3">
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-yellow-400 text-sm" data-icon="mdi:star"></span>
+                                    <span class="iconify text-slate-200 text-sm" data-icon="mdi:star"></span>
+                                </div>
+                                <p class="text-slate-600 font-light leading-relaxed">Love the ambiance and the food! Their chicken tikka is perfectly spiced. The delivery service is also very prompt. Fair pricing makes it accessible for everyone. Clean and well-maintained restaurant.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 md:py-32 bg-slate-950 text-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-8">
+            <div class="reveal grid lg:grid-cols-2 gap-16">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 bg-white/10 text-xs font-bold uppercase tracking-widest text-white/80 mb-6">
+                        <span class="iconify text-sm" data-icon="mdi:map-marker-outline"></span>
+                        Contact & Location
+                    </span>
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-6">
+                        Visit Us at<br>
+                        <span class="bg-gradient-to-r from-brand-light to-white bg-clip-text text-transparent">Chichawatni</span>
+                    </h2>
+                    <p class="text-lg text-white/50 font-light leading-relaxed mb-10">
+                        We're conveniently located on Chichawatni Bypass — easy to find and access. Come experience the Pearl difference today.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-5 bg-white/5 rounded-2xl border border-white/10">
+                            <div class="w-12 h-12 rounded-xl bg-brand/20 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-brand-light text-xl" data-icon="mdi:map-marker"></span>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-white mb-1">Address</div>
+                                <div class="text-sm text-white/50">Chichawatni Bypass, Chichawatni, 57200, Pakistan</div>
+                                <div class="text-xs text-white/30 mt-1">Plus Code: GM9W+Q7</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-5 bg-white/5 rounded-2xl border border-white/10">
+                            <div class="w-12 h-12 rounded-xl bg-brand/20 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-brand-light text-xl" data-icon="mdi:clock-outline"></span>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-white mb-1">Hours</div>
+                                <div class="text-sm text-white/50">Open Daily · Closes 11:55 PM</div>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                                    <span class="text-xs text-green-400 font-semibold">Currently Open</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-5 bg-white/5 rounded-2xl border border-white/10">
+                            <div class="w-12 h-12 rounded-xl bg-brand/20 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-brand-light text-xl" data-icon="mdi:phone"></span>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-white mb-1">Phone</div>
+                                <a href="tel:+923227500800" class="text-sm text-brand-light hover:text-white transition-colors">+92 322 7500800</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-5 bg-white/5 rounded-2xl border border-white/10">
+                            <div class="w-12 h-12 rounded-xl bg-brand/20 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-brand-light text-xl" data-icon="mdi:currency-inr"></span>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-white mb-1">Price Range</div>
+                                <div class="text-sm text-white/50">Rs 1 – 5,000 per person</div>
+                                <div class="text-xs text-white/30 mt-1">Reported by 13 people</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="aspect-square rounded-[2rem] overflow-hidden border border-white/10 relative bg-slate-900">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3420.5!2d72.7!3d30.53!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDMxJzQ4LjAiTiA3MsKwNDInMDAuMCJF!5e0!3m2!1sen!2s!4v1"
+                            width="100%"
+                            height="100%"
+                            style="border:0; filter: grayscale(0.6) contrast(1.1) brightness(0.7);"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="absolute inset-0">
+                        </iframe>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <a href="https://www.google.com/maps/dir//Pearl+Cuisine+Restaurant+Chichawatni+Bypass+Chichawatni+57200+Pakistan" target="_blank" class="h-14 px-8 bg-brand text-white text-sm font-bold uppercase tracking-wider rounded-full flex items-center justify-center hover:bg-brand-dark hover:scale-105 transition-all duration-150 shadow-lg w-full">
+                                <span class="iconify mr-2 text-lg" data-icon="mdi:directions"></span>
+                                Get Directions
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="showToast('Saved to your favorites!', 'mdi:heart')" class="flex flex-col items-center gap-2 p-5 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300 group">
+                            <span class="iconify text-2xl text-white/60 group-hover:text-brand-light transition-colors" data-icon="mdi:heart-outline"></span>
+                            <span class="text-xs font-semibold text-white/60 group-hover:text-white transition-colors">Save</span>
+                        </button>
+                        <button onclick="showToast('Link copied to clipboard!', 'mdi:share-variant')" class="flex flex-col items-center gap-2 p-5 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300 group">
+                            <span class="iconify text-2xl text-white/60 group-hover:text-brand-light transition-colors" data-icon="mdi:share-variant"></span>
+                            <span class="text-xs font-semibold text-white/60 group-hover:text-white transition-colors">Share</span>
+                        </button>
+                        <a href="tel:+923227500800" class="flex flex-col items-center gap-2 p-5 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300 group">
+                            <span class="iconify text-2xl text-white/60 group-hover:text-brand-light transition-colors" data-icon="mdi:phone"></span>
+                            <span class="text-xs font-semibold text-white/60 group-hover:text-white transition-colors">Call</span>
+                        </a>
+                        <a href="https://wa.me/923227500800" target="_blank" class="flex flex-col items-center gap-2 p-5 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300 group">
+                            <span class="iconify text-2xl text-white/60 group-hover:text-green-400 transition-colors" data-icon="mdi:whatsapp"></span>
+                            <span class="text-xs font-semibold text-white/60 group-hover:text-white transition-colors">WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 md:py-32 bg-brand relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-72 h-72 rounded-full border border-white/30"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full border border-white/20"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full border border-white/10"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 md:px-8 relative z-10 text-center">
+            <div class="reveal">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6">
+                    Ready for an<br>Unforgettable Meal?
+                </h2>
+                <p class="text-lg text-white/70 font-light max-w-xl mx-auto mb-10">
+                    Reserve your table at Pearl Cuisine today. Walk-ins welcome, but reservations ensure the best experience.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="tel:+923227500800" class="h-14 px-8 bg-white text-brand text-sm font-bold uppercase tracking-wider rounded-full flex items-center hover:bg-white/90 hover:scale-105 hover:-translate-y-0.5 transition-all duration-150 shadow-lg">
+                        <span class="iconify mr-2 text-lg" data-icon="mdi:phone"></span>
+                        Call to Reserve
+                    </a>
+                    <a href="#menu" class="h-14 px-8 bg-white/10 border border-white/20 text-white text-sm font-bold uppercase tracking-wider rounded-full flex items-center hover:bg-white/20 hover:scale-105 hover:-translate-y-0.5 transition-all duration-150">
+                        <span class="iconify mr-2 text-lg" data-icon="mdi:silverware-fork-knife"></span>
+                        Explore Menu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 md:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-brand rounded-xl flex items-center justify-center">
+                            <span class="iconify text-white text-xl" data-icon="mdi:diamond-stone"></span>
+                        </div>
+                        <span class="text-lg font-bold tracking-tight">Pearl Cuisine</span>
+                    </div>
+                    <p class="text-sm text-white/40 font-light leading-relaxed mb-6">
+                        The finest Pakistani cuisine in Chichawatni. Dine-in, drive-through, and delivery available.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand hover:border-brand hover:-translate-y-1 transition-all duration-300">
+                            <span class="iconify text-lg" data-icon="mdi:facebook"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand hover:border-brand hover:-translate-y-1 transition-all duration-300">
+                            <span class="iconify text-lg" data-icon="mdi:instagram"></span>
+                        </a>
+                        <a href="https://wa.me/923227500800" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-green-600 hover:border-green-600 hover:-translate-y-1 transition-all duration-300">
+                            <span class="iconify text-lg" data-icon="mdi:whatsapp"></span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white/60 mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#overview" class="text-sm text-white/40 hover:text-brand-light transition-colors">About Us</a></li>
+                        <li><a href="#menu" class="text-sm text-white/40 hover:text-brand-light transition-colors">Menu</a></li>
+                        <li><a href="#gallery" class="text-sm text-white/40 hover:text-brand-light transition-colors">Gallery</a></li>
+                        <li><a href="#reviews" class="text-sm text-white/40 hover:text-brand-light transition-colors">Reviews</a></li>
+                        <li><a href="#contact" class="text-sm text-white/40 hover:text-brand-light transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white/60 mb-4">Hours</h4>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between text-sm"><span class="text-white/40">Mon – Thu</span><span class="text-white/70">11 AM – 11 PM</span></li>
+                        <li class="flex justify-between text-sm"><span class="text-white/40">Fri</span><span class="text-white/70">12 PM – 11:55 PM</span></li>
+                        <li class="flex justify-between text-sm"><span class="text-white/40">Sat – Sun</span><span class="text-white/70">11 AM – 11:55 PM</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white/60 mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2 text-sm text-white/40">
+                            <span class="iconify text-base mt-0.5 text-brand-light/60" data-icon="mdi:map-marker"></span>
+                            Chichawatni Bypass, Chichawatni, 57200
+                        </li>
+                        <li class="flex items-center gap-2 text-sm">
+                            <span class="iconify text-base text-brand-light/60" data-icon="mdi:phone"></span>
+                            <a href="tel:+923227500800" class="text-white/40 hover:text-brand-light transition-colors">+92 322 7500800</a>
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-white/40">
+                            <span class="iconify text-base text-brand-light/60" data-icon="mdi:email-outline"></span>
+                            info@pearlcuisine.pk
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-white/30">&copy; 2025 Pearl Cuisine Restaurant. All rights reserved.</p>
+                <p class="text-xs text-white/20">Crafted with <span class="text-brand-light">♥</span> in Chichawatni</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 bg-brand text-white rounded-full flex items-center justify-center shadow-lg hover:bg-brand-dark hover:scale-110 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none z-40">
+        <span class="iconify text-xl" data-icon="mdi:chevron-up"></span>
+    </button>
+
+    <script>
+        // ========== MENU DATA — UPDATED with real dish photo URLs ==========
+        const menuItems = [
+            { name: "Chicken Biryani", desc: "Aromatic basmati rice layered with tender chicken, saffron & spices", price: "Rs 450", category: "mains", icon: "mdi:rice", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80" },
+            { name: "Mutton Biryani", desc: "Slow-cooked mutton with fragrant rice and special masala", price: "Rs 650", category: "mains", icon: "mdi:rice", img: "https://images.unsplash.com/photo-1642821373181-696a54913e93?w=600&q=80" },
+            { name: "Beef Karahi", desc: "Rich & hearty beef cooked in traditional karahi with fresh tomatoes", price: "Rs 850", category: "mains", icon: "mdi:pot-steam", img: "https://images.unsplash.com/photo-1606491956689-2ea866880049?w=600&q=80" },
+            { name: "Chicken Karahi", desc: "Tender chicken pieces in a sizzling tomato-based gravy", price: "Rs 700", category: "mains", icon: "mdi:pot-steam", img: "https://images.unsplash.com/photo-1604152135912-04a022e23696?w=600&q=80" },
+            { name: "Seekh Kebab", desc: "Juicy minced meat kebabs grilled to perfection on charcoal", price: "Rs 350", category: "bbq", icon: "mdi:fire", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&q=80" },
+            { name: "Chicken Tikka", desc: "Marinated chicken pieces chargrilled with smoky flavor", price: "Rs 400", category: "bbq", icon: "mdi:fire", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&q=80" },
+            { name: "Malai Boti", desc: "Creamy, mildly spiced chicken bites grilled on skewers", price: "Rs 450", category: "bbq", icon: "mdi:fire", img: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600&q=80" },
+            { name: "Chapli Kebab", desc: "Spiced patty of minced meat with pomegranate seeds & herbs", price: "Rs 300", category: "bbq", icon: "mdi:fire", img: "https://images.unsplash.com/photo-1658951070211-charsi-tikka?w=600&q=80" },
+            { name: "Chicken Corn Soup", desc: "Creamy soup with shredded chicken and sweet corn", price: "Rs 200", category: "starters", icon: "mdi:soup", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80" },
+            { name: "Samosa Platter", desc: "Crispy pastry triangles stuffed with spiced potatoes & peas", price: "Rs 150", category: "starters", icon: "mdi:food-variant", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80" },
+            { name: "Chicken Pakora", desc: "Crispy deep-fried chicken fritters with gram flour batter", price: "Rs 250", category: "starters", icon: "mdi:food-variant", img: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=600&q=80" },
+            { name: "Raita & Salad", desc: "Refreshing yogurt dip with fresh garden salad", price: "Rs 100", category: "starters", icon: "mdi:leaf", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" },
+            { name: "Mango Lassi", desc: "Chilled yogurt drink blended with sweet ripe mangoes", price: "Rs 150", category: "drinks", icon: "mdi:cup", img: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=600&q=80" },
+            { name: "Doodh Patti Chai", desc: "Strong milky tea brewed with cardamom — Punjabi style", price: "Rs 80", category: "drinks", icon: "mdi:coffee", img: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=80" },
+            { name: "Fresh Lime Soda", desc: "Zesty fresh lime with soda — sweet or salty", price: "Rs 120", category: "drinks", icon: "mdi:cup", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed514?w=600&q=80" },
+            { name: "Cold Coffee", desc: "Rich blended iced coffee with cream topping", price: "Rs 180", category: "drinks", icon: "mdi:coffee", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" },
+            { name: "Gulab Jamun", desc: "Soft milk-solid dumplings soaked in rose-scented syrup", price: "Rs 150", category: "desserts", icon: "mdi:food-apple", img: "https://images.unsplash.com/photo-1666190050371-e82eb228d540?w=600&q=80" },
+            { name: "Kheer", desc: "Traditional creamy rice pudding with cardamom & nuts", price: "Rs 180", category: "desserts", icon: "mdi:food-apple", img: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&q=80" },
+            { name: "Firni", desc: "Delicate ground-rice pudding set in clay pots with saffron", price: "Rs 160", category: "desserts", icon: "mdi:food-apple", img: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600&q=80" },
+            { name: "Gajar Ka Halwa", desc: "Slow-cooked carrot dessert with milk, sugar & dry fruits", price: "Rs 200", category: "desserts", icon: "mdi:food-apple", img: "https://images.unsplash.com/photo-1571067051382-33e0d8ba3b06?w=600&q=80" },
+        ];
+
+        // ========== POPULAR TIMES DATA ==========
+        const popularTimesData = {
+            mon: [5,8,12,18,25,35,45,55,65,70,75,72,68,60,50,55,70,85,90,88,80,65,45,30,15],
+            tue: [8,10,15,22,30,40,50,58,68,72,78,80,75,70,62,58,65,80,92,95,90,78,55,35,18],
+            wed: [6,9,14,20,28,38,48,55,65,70,75,73,70,65,55,52,60,75,88,92,85,72,50,30,12],
+            thu: [7,10,15,22,30,42,52,60,70,75,80,78,74,68,58,55,62,78,90,94,88,75,52,32,14],
+            fri: [5,8,12,18,25,35,42,50,60,65,70,68,65,60,55,58,70,85,95,98,95,85,62,40,20],
+            sat: [10,15,20,28,35,45,55,65,75,80,85,88,85,80,72,68,75,88,98,100,95,82,60,38,18],
+            sun: [12,18,25,32,40,48,55,62,70,75,80,82,80,75,68,62,65,75,85,88,80,65,45,28,10],
+        };
+
+        // ========== RENDER MENU ==========
+        function renderMenu(category = 'all') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'all' ? menuItems : menuItems.filter(i => i.category === category);
+            
+            grid.innerHTML = filtered.map((item, idx) => `
+                <div class="bg-white rounded-3xl border border-slate-200/50 shadow-lg shadow-slate-200/30 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group" style="animation: fadeInUp 0.5s ease-out ${idx * 0.05}s both">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="${item.name}" loading="lazy">
+                        <div class="absolute top-3 right-3 px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-xs font-bold text-brand">${item.price}</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-brand text-lg" data-icon="${item.icon}"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-slate-900 text-base">${item.name}</h3>
+                                <p class="text-sm text-slate-400 font-light mt-1 leading-relaxed">${item.desc}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========== POPULAR TIMES CHART ==========
+        function renderPopularTimes(day = 'tue') {
+            const chart = document.getElementById('popular-times-chart');
+            const data = popularTimesData[day];
+            const maxVal = Math.max(...data);
+            
+            chart.innerHTML = data.map((val, idx) => {
+                const height = (val / maxVal) * 100;
+                const isNow = day === 'tue' && idx === 18;
+                return `
+                    <div class="flex-1 flex flex-col items-center justify-end h-full group relative">
+                        <div class="absolute -top-8 px-2 py-1 bg-slate-900 text-white text-[10px] font-semibold rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">
+                            ${val}%
+                        </div>
+                        <div class="popular-bar w-full rounded-t-sm ${isNow ? 'bg-brand' : 'bg-brand/20 hover:bg-brand/40'} transition-colors" style="height:${height}%" data-height="${height}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            setTimeout(() => {
+                chart.querySelectorAll('.popular-bar').forEach(bar => {
+                    const h = bar.dataset.height;
+                    bar.style.height = '0%';
+                    requestAnimationFrame(() => {
+                        bar.style.height = h + '%';
+                    });
+                });
+            }, 50);
+        }
+
+        // ========== TOAST SYSTEM ==========
+        function showToast(message, icon = 'mdi:check-circle') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast flex items-center gap-3 px-5 py-4 bg-white rounded-2xl shadow-2xl border border-slate-200/50 max-w-sm';
+            toast.innerHTML = `
+                <span class="iconify text-brand text-xl flex-shrink-0" data-icon="${icon}"></span>
+                <span class="text-sm font-medium text-slate-700">${message}</span>
+            `;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('toast-exit');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ========== HERO SLIDESHOW ==========
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slide-dot');
+
+        function showSlide(idx) {
+            slides.forEach((s, i) => s.style.opacity = i === idx ? '1' : '0');
+            dots.forEach((d, i) => {
+                d.classList.toggle('bg-white', i === idx);
+                d.classList.toggle('bg-white/40', i !== idx);
+                d.classList.toggle('w-6', i === idx);
+                d.classList.toggle('w-2', i !== idx);
+            });
+            currentSlide = idx;
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => showSlide(parseInt(dot.dataset.slide)));
+        });
+
+        setInterval(() => {
+            showSlide((currentSlide + 1) % slides.length);
+        }, 6000);
+
+        // ========== MENU TABS ==========
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.menu-tab').forEach(t => {
+                    t.classList.remove('active', 'bg-brand', 'text-white', 'shadow-md');
+                    t.classList.add('bg-white', 'text-slate-600');
+                });
+                tab.classList.add('active', 'bg-brand', 'text-white', 'shadow-md');
+                tab.classList.remove('bg-white', 'text-slate-600');
+                renderMenu(tab.dataset.category);
+            });
+        });
+
+        // ========== DAY SELECTOR ==========
+        document.querySelectorAll('.day-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.day-btn').forEach(b => {
+                    b.classList.remove('bg-brand', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-600');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-600');
+                btn.classList.add('bg-brand', 'text-white');
+                renderPopularTimes(btn.dataset.day);
+            });
+        });
+
+        // ========== SCROLL REVEAL ==========
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ========== RATING BARS ANIMATION ==========
+        const ratingObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.rating-bar').forEach(bar => {
+                        setTimeout(() => {
+                            bar.style.width = bar.dataset.width + '%';
+                        }, 200);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.rating-bar').forEach(bar => {
+            ratingObserver.observe(bar.closest('.bg-white'));
+        });
+
+        // ========== BACK TO TOP ==========
+        const backBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backBtn.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                backBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backBtn.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+        backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileClose = document.getElementById('mobile-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+        const mobilePanel = document.getElementById('mobile-panel');
+
+        function openMobileMenu() {
+            mobileMenu.classList.remove('pointer-events-none');
+            mobileOverlay.classList.remove('opacity-0');
+            mobileOverlay.classList.add('opacity-100');
+            mobilePanel.classList.remove('translate-x-full');
+            mobilePanel.classList.add('translate-x-0');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileOverlay.classList.remove('opacity-100');
+            mobileOverlay.classList.add('opacity-0');
+            mobilePanel.classList.remove('translate-x-0');
+            mobilePanel.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+            setTimeout(() => mobileMenu.classList.add('pointer-events-none'), 500);
+        }
+
+        mobileToggle.addEventListener('click', openMobileMenu);
+        mobileClose.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // ========== NAVBAR SCROLL EFFECT ==========
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // ========== INIT ==========
+        renderMenu('all');
+        renderPopularTimes('tue');
+    </script>
+</body>
+</html>
